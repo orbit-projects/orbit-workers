@@ -19,6 +19,34 @@ The local CPython 3.11.14, 3.12.14, 3.13.15, and 3.14.7 runs each passed 26 test
 formatting, strict type checks, dependency audit, and wheel/source builds. Hosted CI and broker-backed
 deployment validation remain separate release gates.
 
+## Release readiness
+
+Before publication, align the alpha version and release state across `pyproject.toml`,
+`CHANGELOG.md`, and release notes. Build and inspect the wheel and source distribution, checking the
+public queue/publisher contracts, runner modules, license, typing marker, and dependency metadata.
+Verify clean installation on CPython 3.11–3.14 and keep provider SDKs outside this contract package.
+
+Review message and settlement behavior against the README. Confirm bounded worker concurrency,
+payload and header sizes, prefetch requirements for adapters, and exactly-once settlement ownership.
+Verify that handler failure uses the configured bounded exponential retry policy and attempt limit;
+queue receive or settlement failure raises a sanitized `WorkerQueueError` and stops the worker
+group. Preserve cancellation behavior: cancelled deliveries remain unsettled for broker redelivery,
+and shutdown can be delayed by handlers that suppress cancellation. Confirm that the runner leaves
+queue shutdown to the adapter/application host and does not install signal handlers.
+
+Keep delivery claims at-least-once. Publisher adapters return only after backend confirmation and
+raise on failed or ambiguous publication, but duplicate delivery remains possible and consumer side
+effects require idempotency. Do not claim durable storage, dead-letter storage, cross-worker
+ordering, or exactly-once processing unless a separately documented adapter provides those
+properties. Release notes should describe changes to retry timing, attempt counting, visibility or
+lease behavior, settlement failure, cancellation, and shutdown limits.
+
+Record local fake-backed tests, hosted CI, and broker validation as separate evidence. A live
+adapter check should identify its broker/version, queue durability and visibility/lease settings,
+prefetch and confirmation behavior, retry/redelivery scenarios, and cancellation/restart behavior.
+The `WorkQueue` contract suite does not establish these backend properties. State any unverified
+adapter behavior explicitly and keep provider credentials, SDKs, and lifecycle in the adapter.
+
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
 
 ## Contribution expectations
