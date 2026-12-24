@@ -24,7 +24,9 @@ deployment validation remain separate release gates.
 Before publication, align the alpha version and release state across `pyproject.toml`,
 `CHANGELOG.md`, and release notes. Build and inspect the wheel and source distribution, checking the
 public queue/publisher contracts, runner modules, license, typing marker, and dependency metadata.
-Verify clean installation on CPython 3.11–3.14 and keep provider SDKs outside this contract package.
+CI installs each archive into a separate temporary target without resolving dependencies and
+verifies the import comes from that target. Verify clean installation on CPython 3.11–3.14 and keep
+provider SDKs outside this contract package.
 
 Review message and settlement behavior against the README. Confirm bounded worker concurrency,
 payload and header sizes, prefetch requirements for adapters, and exactly-once settlement ownership.
