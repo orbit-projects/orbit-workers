@@ -4,6 +4,8 @@ Notable changes to `orbit-workers` are recorded here.
 
 ## Unreleased
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Initial release notes for provider-neutral queue and publisher contracts and the bounded async
   worker runner, including retry limits, sanitized failure metadata, and cancellation handling.
 - Documented at-least-once delivery and queue-adapter ownership. Broker implementations, durable
