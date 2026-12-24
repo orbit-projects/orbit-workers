@@ -8,7 +8,8 @@ CPython 3.11.14–3.14.7 matrix passes 26 tests per version, Ruff lint/format, s
 audit, and wheel/source builds. Hosted CI and broker-backed deployment validation remain open.
 
 ```bash
-python -m pip install orbit-workers
+# Run from the Orbit workspace root after checking out this repository.
+python -m pip install -e ./orbit-workers
 ```
 
 ## Queue contract and worker runner
