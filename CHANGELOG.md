@@ -4,6 +4,7 @@ Notable changes to `orbit-workers` are recorded here.
 
 ## Unreleased
 
+- Remove stale local test, lint, type-check, audit, and build results from public documentation.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Initial release notes for provider-neutral queue and publisher contracts and the bounded async
