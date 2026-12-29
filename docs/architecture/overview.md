@@ -4,10 +4,7 @@
 
 `orbit-workers` is a provider-neutral runner for queue-backed async jobs. It is distinct from
 `orbit-scheduler`, which starts process-local jobs on intervals, and from Core's supervisor for
-application-owned background tasks. This package supports Python 3.11 through 3.14 and is an
-unpublished v0.1.0-alpha review candidate. Its API may change before a stable release. The local
-CPython 3.11.14–3.14.7 matrix passes 26 tests per version, lint, formatting, strict typing, dependency
-audit, and package builds. Hosted CI and broker-backed deployment checks remain open.
+application-owned background tasks. This package supports Python 3.11 through 3.14. Its API remains pre-stable. The runner defines queue contracts and worker behavior; it does not include a broker adapter.
 
 ```bash
 python -m pip install orbit-workers
@@ -25,7 +22,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative implementation files:
 
 - `src/orbit_workers/__init__.py`
 - `src/orbit_workers/worker.py`

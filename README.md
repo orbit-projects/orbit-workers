@@ -7,10 +7,7 @@ unpublished v0.1.0-alpha review candidate. Its API may change before a stable re
 tests do not establish broker behavior or deployment semantics. Use hosted workflow results for CI
 status.
 
-```bash
-# Run from the Orbit workspace root after checking out this repository.
-python -m pip install -e ./orbit-workers
-```
+Install this package from the package source configured for your application.
 
 ## Queue contract and worker runner
 
