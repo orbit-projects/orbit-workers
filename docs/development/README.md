@@ -15,9 +15,9 @@ ruff format --check src tests
 mypy
 ```
 
-The local CPython 3.11.14, 3.12.14, 3.13.15, and 3.14.7 runs each passed 26 tests, lint,
-formatting, strict type checks, dependency audit, and wheel/source builds. Hosted CI and broker-backed
-deployment validation remain separate release gates.
+Unit tests cover provider-neutral delivery validation, retry behavior, and worker lifecycle. They do
+not establish broker behavior or deployment semantics. Use hosted workflow results for CI status
+and report provider-backed checks separately.
 
 ## Release readiness
 
