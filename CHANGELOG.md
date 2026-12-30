@@ -4,6 +4,7 @@ Notable changes to `orbit-workers` are recorded here.
 
 ## Unreleased
 
+- Remove dependency-manifest and source-path inventories from the architecture guide; keep the public contract and broker boundary.
 - Remove stale local test, lint, type-check, audit, and build results from public documentation.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
