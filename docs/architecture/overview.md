@@ -10,25 +10,6 @@ application-owned background tasks. This package supports Python 3.11 through 3.
 python -m pip install orbit-workers
 ```
 
-## Declared dependencies
-
-The following dependency declarations come from the checked-in manifests. Optional groups and development dependencies are called out separately.
-
-### `pyproject.toml`
-- No dependencies declared.
-- Optional `dev` group: `pytest>=8,<10`, `pytest-asyncio>=0.24,<2`, `ruff>=0.8,<1`, `mypy>=1.13,<2`, `pip-audit>=2.10,<3`, `setuptools>=83.0.0`.
-
-Declared dependencies do not mean that optional providers or services are bundled with this package.
-
-## Implementation layout
-
-Representative implementation files:
-
-- `src/orbit_workers/__init__.py`
-- `src/orbit_workers/worker.py`
-
-## Public contract and scope
-
 ## Queue contract and worker runner
 
 `WorkPublisher.publish()` is the producer-side contract. An implementation must return only after
